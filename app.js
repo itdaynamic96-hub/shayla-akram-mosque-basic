@@ -67,4 +67,4 @@ async function renderModule(){
  if(error){$("moduleContent").innerHTML=empty("তথ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।");return}
  $("moduleContent").innerHTML=(data||[]).length?(data||[]).map(r=>entryCard(r)).join(""):empty("এই বিভাগের তথ্য এখনো প্রকাশ করা হয়নি।");
 }
-if(new URLSearchParams(location.search).has("page"))renderModule();else loadPublic();
+const requestedPage=new URLSearchParams(location.search).get("page");if(requestedPage==="donations"&&window.renderDonationPage)window.renderDonationPage();else if(requestedPage)renderModule();else loadPublic();
